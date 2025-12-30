@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tech-cyan: #00e5ff;
+}
+
+:root {
+  background-color: #000;
+  color: white;
+}
+
+/* ===============================
+   Moving Pixel Grid Background
+================================ */
+.pixel-bg {
+  position: relative;
+  background-color: #000;
+  min-height: 100vh;
+}
+
+.pixel-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0, 229, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.1) 1px, transparent 1px);
+  background-size: 35px 35px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===============================
+   iOS Heavy Glass Material
+================================ */
+.heavy-glass {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  backdrop-filter: blur(55px) saturate(220%) brightness(1.12);
+  -webkit-backdrop-filter: blur(55px) saturate(220%) brightness(1.12);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+  border-radius: 999px;
+  transition:
+    backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, backdrop-filter;
+}
+
+.heavy-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.15) 35%,
+    transparent 65%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.heavy-glass:hover {
+  backdrop-filter: blur(65px) saturate(240%) brightness(1.2);
+  transform: scale(1.03);
+}
+
+.heavy-glass:active {
+  backdrop-filter: blur(70px) saturate(260%) brightness(1.25);
+  transform: scale(0.97);
+}

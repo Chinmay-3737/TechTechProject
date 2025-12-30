@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tech-cyan: #00e5ff;
+}
+
+:root {
+  background-color: #000;
+  color: white;
+}
+
+/* Background Pixel Square Effect [cite: 8, 14] */
+.pixel-bg {
+  background-image: 
+    linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  position: relative;
+}
+
+@theme {
+  --color-tech-cyan: #00e5ff; /* [cite: 7, 10] */
+}
+
+/* Specific pulse for the abstract sphere visual  */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+/* Heavy Glass Effect for the Hero Box [cite: 13, 15] */
+.heavy-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  ) !important;
+  backdrop-filter: blur(40px) saturate(180%) brightness(1.1) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(1.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+
+
+/* Enhanced Glassmorphism Header [cite: 2, 6, 21] */
+.heavy-glass {
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 255, 255, 0.07) 0%, 
+    rgba(0, 0, 0, 0.3) 100%
+  ) !important;
+  backdrop-filter: blur(25px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+  border-radius: 999px;
+}
